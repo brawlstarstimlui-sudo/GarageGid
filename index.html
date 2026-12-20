@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог · ГаражГид</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/cars-data.js"></script>
+  <script defer src="js/site.js"></script>
+</head>
+<body data-page="index">
+  <header><div class="wrap bar">
+    <a class="brand" href="index.html"><span>ГГ</span> ГаражГид</a>
+    <nav aria-label="Основное меню"><a href="#catalog" aria-current="page">Каталог</a><a href="manuals.html">Руководства</a></nav>
+  </div></header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">ГИД ПО АВТОМОБИЛЯМ С ПРОБЕГОМ</p>
+          <h1>Хорошая машина.<br><em>Разумный бюджет.</em></h1>
+          <p class="intro">Сравните 100 моделей по цене и характеристикам. Узнайте, что проверить перед покупкой и как подойти к обслуживанию.</p>
+          <form class="search" role="search">
+            <label class="sr" for="query">Марка или модель</label>
+            <input id="query" type="search" placeholder="Например, Логан">
+            <button class="button" type="submit"><span class="lens" aria-hidden="true"></span><span>Найти</span></button>
+          </form>
+          <div class="hero-links"><a href="#catalog">Открыть каталог <span aria-hidden="true">↓</span></a><a href="#buying">Чек-лист покупки <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <a class="hero-feature" href="car.html?id=logan">
+          <img src="img/logan.jpg" alt="" fetchpriority="high">
+          <div><strong>Renault Logan</strong><span>Смотреть обзор ↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap collection" aria-labelledby="collections-title">
+      <h2 id="collections-title">Подборки</h2>
+      <div class="collection-grid">
+        <a class="collection-link" href="?budget=300#catalog" data-preset="300"><strong>До 300 тыс. ₽</strong><span data-preset-count="300"></span><span class="collection-arrow" aria-hidden="true">↗</span></a>
+        <a class="collection-link" href="?budget=500#catalog" data-preset="500"><strong>До 500 тыс. ₽</strong><span data-preset-count="500"></span><span class="collection-arrow" aria-hidden="true">↗</span></a>
+        <a class="collection-link collection-service" href="manuals.html"><strong>Машина уже есть</strong><span>Открыть руководства</span><span class="collection-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="catalog">
+      <div class="heading"><h2>Каталог</h2><p id="count" aria-live="polite"></p></div>
+      <button class="quiet filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-filters">Фильтры и сортировка <span aria-hidden="true">+</span></button>
+      <div class="filters" id="catalog-filters">
+        <label>Марка<select id="brand"><option value="">Все марки</option></select></label>
+        <label>Кузов<select id="body"><option value="">Любой кузов</option></select></label>
+        <label>Бюджет<select id="budget"><option value="">Любая цена</option><option value="300">До 300 тыс. ₽</option><option value="500">До 500 тыс. ₽</option><option value="800">До 800 тыс. ₽</option></select></label>
+        <label>Сортировка<select id="sort"><option value="">По подборке</option><option value="price">Сначала дешевле</option><option value="name">По названию</option></select></label>
+        <button class="quiet" id="reset" type="button">Сбросить</button>
+      </div>
+      <p class="muted note">Цены ориентировочные. Для фильтра бюджета используется нижняя граница диапазона.</p>
+      <div id="grid" class="grid"></div>
+      <div class="catalog-more"><button type="button" class="quiet" id="more" hidden>Показать ещё</button></div>
+      <noscript>Для просмотра каталога включите JavaScript.</noscript>
+    </section>
+
+    <section class="buying" id="buying">
+      <div class="wrap section">
+        <h2>Перед покупкой</h2>
+        <div class="buying-grid">
+          <article><h3>До встречи</h3><p>Запросите VIN и историю обслуживания. Оставьте в бюджете запас на диагностику, первое ТО и устранение найденных дефектов.</p></article>
+          <article><h3>На осмотре</h3><p>Сверьте VIN с документами, осмотрите кузов при дневном свете и попросите показать холодный запуск.</p></article>
+          <article><h3>До оплаты</h3><p>Запланируйте независимую диагностику и оцените стоимость ближайших работ. Сравните итоговые расходы с другими машинами из подборки.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap bar"><a class="brand" href="index.html">ГаражГид</a><a href="#buying">Чек-лист покупки</a><a href="manuals.html">Руководства</a></div></footer>
+</body>
+</html>
